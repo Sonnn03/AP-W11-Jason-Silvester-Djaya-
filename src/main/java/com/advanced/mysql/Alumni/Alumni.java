@@ -8,13 +8,13 @@ import jakarta.persistence.Table;
     
 
 @Entity
-@Table(name = "alumni")
+@Table(name = "Alumni")
 public class Alumni {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     public int id;
-    
     public String nama;
     public String nim;
     public int angkatan;
@@ -32,7 +32,9 @@ public class Alumni {
         this.jurusan = jurusan;
     }
 
-    public int getid(){ return id; } 
+    public int getid(){ 
+        return id; 
+    } 
     public void setid(int id){ this.id = id; }
 
     public String getnama(){ return nama; } 
