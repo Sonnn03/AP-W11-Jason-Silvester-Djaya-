@@ -1,0 +1,8 @@
+services:
+  db:
+    image: 'mysql:latest'
+    environment:
+      - 'MYSQL_DATABASE=Mahasisa'
+      - 'MYSQL_ROOT_PASSWORD=zack_Quin03'
+    ports:
+      - '3306:3306'

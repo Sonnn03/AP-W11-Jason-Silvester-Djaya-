@@ -1,0 +1,84 @@
+package com.advanced.mysql.Nilai;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping(path = "/nilai")
+public class NilaiController {
+
+    @Autowired
+    private NilaiRepository nilaiRepository;
+
+    @PostMapping(path = "/add")
+    public @ResponseBody String addNilai(
+            @RequestParam String nim,
+            @RequestParam String mata_kuliah,
+            @RequestParam String semester,
+            @RequestParam double nilai_akhir) {
+
+        Nilai n = new Nilai();
+        n.setId(nim);
+        n.setMata_kuliah(mata_kuliah);
+        n.setSemester(semester);
+        n.setNilai_akhir(nilai_akhir);
+
+        // Grade & status otomatis
+        if (nilai_akhir >= 85) n.setGrade("A");
+        else if (nilai_akhir >= 75) n.setGrade("B");
+        else if (nilai_akhir >= 65) n.setGrade("C");
+        else if (nilai_akhir >= 55) n.setGrade("D");
+        else n.setGrade("E");
+
+        n.setStatus_lulus(nilai_akhir >= 55 ? "Lulus" : "Tidak Lulus");
+
+        nilaiRepository.save(n);
+        return "Saved";
+    }
+
+    @GetMapping(path = "/all")
+    public @ResponseBody Iterable<Nilai> getAllNilai() {
+        return nilaiRepository.findAll();
+    }
+
+    @GetMapping(path = "/{id}")
+    public @ResponseBody Nilai getNilaiById(@PathVariable int id) {
+        return nilaiRepository.findById(id).orElse(null);
+    }
+
+    @PutMapping(path = "/update/{id}")
+    public @ResponseBody String updateNilai(
+            @PathVariable int id,
+            @RequestParam String nim,
+            @RequestParam String mata_kuliah,
+            @RequestParam String semester,
+            @RequestParam double nilai_akhir) {
+
+        Nilai n = nilaiRepository.findById(id).orElse(null);
+        if (n == null) return "Data tidak ditemukan";
+
+        n.setId(nim);
+        n.setMata_kuliah(mata_kuliah);
+        n.setSemester(semester);
+        n.setNilai_akhir(nilai_akhir);
+
+        // Grade & status otomatis
+        if (nilai_akhir >= 85) n.setGrade("A");
+        else if (nilai_akhir >= 75) n.setGrade("B");
+        else if (nilai_akhir >= 65) n.setGrade("C");
+        else if (nilai_akhir >= 55) n.setGrade("D");
+        else n.setGrade("E");
+
+        n.setStatus_lulus(nilai_akhir >= 55 ? "Lulus" : "Tidak Lulus");
+
+        nilaiRepository.save(n);
+        return "Updated";
+    }
+
+    @DeleteMapping(path = "/delete/{id}")
+    public @ResponseBody String deleteNilai(@PathVariable int id) {
+        nilaiRepository.deleteById(id);
+        return "Deleted";
+    }
+}
