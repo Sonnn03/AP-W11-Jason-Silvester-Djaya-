@@ -2,18 +2,20 @@ package com.advanced.mysql.Orang;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
-
-@RestController
 @RequestMapping(path = "/orang")
 public class OrangController {
 
     @Autowired
     private OrangRepository orangRepository;
 
-    @PostMapping(path = "/add")
+    @GetMapping (path = "/add")
     public @ResponseBody String addNewOrang(
             @RequestParam String nama,
             @RequestParam String nim,
@@ -44,7 +46,7 @@ public class OrangController {
         return (Orang) orangRepository.findById(id).orElse(null);
     }
 
-    @PutMapping(path = "/update/{id}")
+    @GetMapping(path = "/update/{id}")
     public @ResponseBody String updateOrang(
             @PathVariable int id,
             @RequestParam String nama,
@@ -68,7 +70,7 @@ public class OrangController {
         return "Updated";
     }
 
-    @DeleteMapping(path = "/delete/{id}")
+    @GetMapping(path = "/delete/{id}")
     public @ResponseBody String deleteOrang(@PathVariable int id) {
         orangRepository.deleteById(id);
         return "Deleted";

@@ -8,7 +8,7 @@ public class Nilai {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String id;
+    private int id;
 
     private String nim;
     private String mata_kuliah;
@@ -16,11 +16,11 @@ public class Nilai {
     private double nilai_akhir;
     private String grade;
     private String status_lulus;
-
+    
     public Nilai() {}
 
-    public String getId() { return id; }
-    public void setId(String nim2) { this.id = nim2; }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
     public String getNim() { return nim; }
     public void setNim(String nim) { this.nim = nim; }

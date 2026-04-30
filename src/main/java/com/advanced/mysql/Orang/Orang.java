@@ -1,5 +1,6 @@
 package com.advanced.mysql.Orang;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,7 +18,10 @@ public class Orang {
     public String nama;
     public String nim;
     public String kelas;
+
+    @Column(name = "`kill`")  // ← tambahan ini
     public int kill;
+    
     public int death;
     public int assist;
 

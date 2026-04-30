@@ -2,18 +2,20 @@ package com.advanced.mysql.Ruangan;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
-
-@RestController
 @RequestMapping(path = "/ruangan")
 public class RuanganController {
 
     @Autowired
     private RuanganRepository ruanganRepository;
 
-    @PostMapping(path = "/add")
+    @GetMapping(path = "/add")
     public @ResponseBody String addRuangan(
             @RequestParam String kode_ruang,
             @RequestParam String nama_ruang,
@@ -36,11 +38,11 @@ public class RuanganController {
     }
 
     @GetMapping(path = "/{id}")
-    public @ResponseBody Ruangan getRuanganById(@PathVariable int id) {
+    public Ruangan getRuanganById(@PathVariable int id) {
         return ruanganRepository.findById(id).orElse(null);
     }
 
-    @PutMapping(path = "/update/{id}")
+    @GetMapping(path = "/update/{id}")
     public @ResponseBody String updateRuangan(
             @PathVariable int id,
             @RequestParam String kode_ruang,
@@ -60,7 +62,7 @@ public class RuanganController {
         return "Updated";
     }
 
-    @DeleteMapping(path = "/delete/{id}")
+    @GetMapping(path = "/delete/{id}")
     public @ResponseBody String deleteRuangan(@PathVariable int id) {
         ruanganRepository.deleteById(id);
         return "Deleted";

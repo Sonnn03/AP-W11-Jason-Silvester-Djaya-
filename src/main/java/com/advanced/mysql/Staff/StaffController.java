@@ -2,18 +2,20 @@ package com.advanced.mysql.Staff;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
-
-@RestController
 @RequestMapping(path = "/staff")
 public class StaffController {
 
     @Autowired
     private StaffRepository staffRepository;
 
-    @PostMapping(path = "/add")
+    @GetMapping(path = "/add")
     public @ResponseBody String addStaff(
             @RequestParam String nama,
             @RequestParam String nik,
@@ -42,7 +44,7 @@ public class StaffController {
         return staffRepository.findById(id).orElse(null);
     }
 
-    @PutMapping(path = "/update/{id}")
+    @GetMapping(path = "/update/{id}")
     public @ResponseBody String updateStaff(
             @PathVariable int id,
             @RequestParam String nama,
@@ -64,7 +66,7 @@ public class StaffController {
         return "Updated";
     }
 
-    @DeleteMapping(path = "/delete/{id}")
+    @GetMapping(path = "/delete/{id}")
     public @ResponseBody String deleteStaff(@PathVariable int id) {
         staffRepository.deleteById(id);
         return "Deleted";
